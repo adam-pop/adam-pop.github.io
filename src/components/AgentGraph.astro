@@ -1,0 +1,72 @@
+<canvas class="agent-graph" id="agentgraph" aria-hidden="true"></canvas>
+
+<script>
+  // A quiet second 3D moment: nodes + edges standing in for the multi-agent
+  // systems work (WhisperWolf, Unity ML-Agents). Deliberately restrained —
+  // the UI palette here, not the hero's plasma colors.
+  import * as THREE from 'three';
+
+  const canvas = document.getElementById('agentgraph') as HTMLCanvasElement | null;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canvas) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 20);
+    camera.position.set(0, 0, 4.4);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setClearColor(0x000000, 0);
+
+    const group = new THREE.Group();
+
+    const ico = new THREE.IcosahedronGeometry(1.35, 0);
+    const edges = new THREE.EdgesGeometry(ico);
+    const lineMaterial = new THREE.LineBasicMaterial({ color: new THREE.Color('#948C78'), transparent: true, opacity: 0.55 });
+    group.add(new THREE.LineSegments(edges, lineMaterial));
+
+    const nodeColors = ['#C79A2E', '#BD7F52', '#948C78'];
+    const positionAttr = ico.attributes.position;
+    const seen = new Set<string>();
+    for (let i = 0; i < positionAttr.count; i++) {
+      const x = positionAttr.getX(i), y = positionAttr.getY(i), z = positionAttr.getZ(i);
+      const key = `${x.toFixed(2)},${y.toFixed(2)},${z.toFixed(2)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const nodeGeom = new THREE.SphereGeometry(0.075, 12, 12);
+      const color = new THREE.Color(nodeColors[i % nodeColors.length]);
+      const nodeMat = new THREE.MeshBasicMaterial({ color });
+      const node = new THREE.Mesh(nodeGeom, nodeMat);
+      node.position.set(x, y, z);
+      group.add(node);
+    }
+
+    scene.add(group);
+
+    // Render once into a fixed-resolution buffer and let CSS (width: min(340px,
+    // 100%); aspect-ratio: 1) scale the canvas responsively — like an <img>.
+    // Deliberately NOT measuring the canvas's own rect on a resize listener:
+    // that becomes self-referential (the box you're measuring is the box
+    // you're about to resize) and drifts smaller with every resize/zoom event
+    // until it vanishes.
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const baseSize = 340;
+    renderer.setPixelRatio(1);
+    renderer.setSize(baseSize * dpr, baseSize * dpr, false);
+    camera.aspect = 1;
+    camera.updateProjectionMatrix();
+
+    function frame() {
+      group.rotation.y += 0.0042;
+      group.rotation.x = Math.sin(Date.now() * 0.00018) * 0.25;
+      renderer.render(scene, camera);
+      if (!reduced) requestAnimationFrame(frame);
+    }
+
+    if (reduced) {
+      frame();
+    } else {
+      requestAnimationFrame(frame);
+    }
+  }
+</script>

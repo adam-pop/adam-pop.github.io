@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.astro/
+
+# unrelated leftover scaffold sitting in this folder — not part of this site
+flaky-force/
+
+# env / secrets
+.env
+.env.*
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+*.swp
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

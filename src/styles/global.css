@@ -1,0 +1,1212 @@
+/* ---------------------------------------------------------------
+   Mustard & Stone — design tokens
+   Warm paper ground, warm charcoal ink, mustard/stone/clay accents.
+   The 3D point cloud alone gets a more vivid, separate palette —
+   see PointCloud.astro — everything else stays quiet on purpose.
+   --------------------------------------------------------------- */
+:root {
+  --paper: #F2EFE7;
+  --paper-alt: #EAE3D3;
+  --surface: #FBFAF6;
+  --ink: #29241C;
+  --umber: #6E6A60;
+  --mustard: #C79A2E;
+  --mustard-deep: #A67F22;
+  --stone: #948C78;
+  --clay: #BD7F52;
+  --line: rgba(41, 36, 28, 0.12);
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --max-w: 68rem;
+  --pad-x: clamp(1.25rem, 5vw, 3rem);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--mustard); color: var(--surface); }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  margin: 0;
+}
+
+a { color: inherit; }
+
+.container {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+.container--wide { max-width: 82rem; }
+
+/* ---- eyebrow labels (mono, small caps feel) ---- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mustard-deep);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* ---- nav ---- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+
+/* the nav is the one element that spans the true screen edges rather than
+   the centered content column, so the icon sits at the far left and the
+   links at the far right of the actual viewport */
+.nav .container {
+  max-width: none;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.5rem;
+}
+
+.nav-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-icon {
+  height: 73px;
+  width: auto;
+  display: block;
+  position: relative;
+}
+
+/* the one nav item that's an action, not a destination — underlined
+   rather than blending in as another plain nav link */
+.nav-resume {
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--mustard);
+  transition: color 220ms ease, border-color 220ms ease;
+}
+
+.nav-resume:hover, .nav-resume:focus-visible {
+  color: var(--clay);
+  border-color: var(--clay);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+.nav-links a {
+  display: inline-block;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 320ms cubic-bezier(0.25, 0.8, 0.4, 1), transform 320ms cubic-bezier(0.25, 0.8, 0.4, 1);
+}
+
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--clay); }
+
+/* the section you're currently reading recedes a little — the other
+   destinations stay full-weight as the more useful thing to look at.
+   Scaled via transform (not font-size) so the change animates smoothly. */
+.nav-links a.active {
+  color: var(--umber);
+  transform: scale(0.92);
+}
+
+/* ---- hero ---- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* minimalist math/logic notation drifting behind the hero — quiet, not
+   another bold color moment. Real notation from the actual work, not
+   decorative squiggles. */
+.math-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.math-item {
+  position: absolute;
+  font-family: var(--font-mono);
+  color: var(--umber);
+  opacity: 0.28;
+  white-space: nowrap;
+  transform: rotate(var(--r, 0deg));
+  animation-name: math-drift;
+  animation-duration: 11s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes math-drift {
+  0%, 100% { transform: rotate(var(--r, 0deg)) translate(0, 0); }
+  50% { transform: rotate(var(--r, 0deg)) translate(8px, -15px); }
+}
+
+/* a subset also twist a few degrees around their base rotation */
+.math-item--twist { animation-name: math-drift-twist; }
+
+@keyframes math-drift-twist {
+  0%, 100% { transform: rotate(var(--r, 0deg)) translate(0, 0); }
+  50% { transform: rotate(calc(var(--r, 0deg) + 9deg)) translate(8px, -15px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .math-item, .math-item--twist { animation: none; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(4rem, 10vh, 6rem) clamp(3rem, 8vh, 4.5rem);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 5.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 14ch;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--clay);
+}
+
+.hero-sub {
+  margin-top: 1.5rem;
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  color: var(--umber);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--umber);
+  z-index: 2;
+}
+
+
+/* ---- section shells ---- */
+section {
+  padding-block: clamp(2.5rem, 6vh, 4.5rem);
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+
+section > .container { width: 100%; }
+
+/* ambient background — a slow drifting tint baked into each section's own
+   opaque background, so the page never feels static, without fighting
+   z-index/transparency against the section colors themselves */
+.section--base, .section--alt {
+  background-repeat: no-repeat;
+  background-size: 140% 140%;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 15% 20%, color-mix(in srgb, var(--mustard) 12%, transparent), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 80%, color-mix(in srgb, var(--clay) 10%, transparent), transparent 60%);
+  animation: ambient-drift 55s ease-in-out infinite alternate;
+}
+
+.section--base { background-color: var(--paper); }
+.section--alt { background-color: var(--paper-alt); }
+
+@keyframes ambient-drift {
+  0% { background-position: 0% 0%, 100% 100%; }
+  100% { background-position: 14% 10%, 86% 90%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section--base, .section--alt { animation: none; }
+}
+
+h2.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 2rem;
+  max-width: 20ch;
+  color: var(--ink);
+}
+
+/* ---- story ---- */
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.story-prose p { margin: 0 0 1.25rem; max-width: 58ch; color: var(--umber); }
+.story-prose strong { color: var(--ink); font-weight: 600; }
+
+/* the one huge moment in the whole page that's just a name, then it's back
+   to normal-sized copy immediately after */
+.story-intro {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 1.5rem !important;
+}
+
+.story-lede {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.3vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 34ch !important;
+  margin-bottom: 1.75rem !important;
+}
+
+/* portrait, now its own column — the facts moved out to a timeline below */
+.story-profile {
+  display: flex;
+  flex-direction: column;
+}
+
+.story-portrait {
+  aspect-ratio: 3 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--line);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--stone) 8%, transparent);
+}
+
+.story-portrait span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--umber);
+  text-align: center;
+  padding: 0 1rem;
+}
+
+/* ---- story timeline (education/route/now as a chronological arc) ---- */
+.story-timeline {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.timeline-track {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--line);
+}
+
+.timeline-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 11rem;
+  padding-top: 1.1rem;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--mustard);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.timeline-node--now .timeline-dot { background: var(--clay); }
+
+.timeline-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.timeline-value {
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.timeline-focus {
+  flex: 0 0 auto;
+  max-width: 15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--mustard);
+}
+
+/* ---- experience ---- */
+.threads {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* experience: one real book, four pages (StPageFlip) — Gamuda is the first
+   spread, Footie for Fugees the second; click or drag a corner to turn */
+/* the book's cover — leather, not a neutral frame */
+.book-frame {
+  position: relative;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background:
+    radial-gradient(ellipse at 25% 15%, rgba(255, 255, 255, 0.07), transparent 55%),
+    linear-gradient(155deg, #6B4A32 0%, #573A26 45%, #3E2A1B 100%);
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: 1.25rem;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.12),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.35),
+    0 16px 30px -16px rgba(20, 14, 8, 0.55);
+}
+
+.book-flip-outer {
+  position: relative;
+  margin: 0 auto;
+}
+
+.book-flip { position: relative; z-index: 2; }
+
+/* a stack of page edges peeking out on either side, so the book reads as
+   having many pages rather than being one flat card */
+.page-stack {
+  position: absolute;
+  top: 3%;
+  bottom: 3%;
+  width: 9px;
+  z-index: 0;
+  border: 1px solid var(--line);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--surface) 0px,
+    var(--surface) 2px,
+    color-mix(in srgb, var(--line) 70%, transparent) 2px,
+    color-mix(in srgb, var(--line) 70%, transparent) 3px
+  );
+}
+
+.page-stack--left { left: -7px; border-radius: 4px 0 0 4px; }
+.page-stack--right { right: -7px; border-radius: 0 4px 4px 0; }
+
+/* the curve/shadow down the book's own gutter, always visible — not just
+   mid-turn — so it reads as an open book even at rest */
+.book-flip-outer::after {
+  content: '';
+  position: absolute;
+  top: 3%;
+  bottom: 3%;
+  left: 50%;
+  width: 3%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(41, 36, 28, 0.1) 50%,
+    transparent
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.book-page {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.book-page-num {
+  position: absolute;
+  bottom: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--umber);
+}
+
+.book-page:nth-child(odd) .book-page-num { left: 1.1rem; }
+.book-page:nth-child(even) .book-page-num { right: 1.1rem; }
+
+.book-page-content {
+  height: 100%;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.book-page-content h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0.4rem 0 0.75rem;
+}
+
+.book-page-content p { margin: 0; color: var(--umber); }
+
+.book-page-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--umber);
+  font-size: 0.92rem;
+}
+
+.book-page-list li::marker { color: var(--clay); }
+
+.book-page-content--image {
+  align-items: center;
+  gap: 1rem;
+  background: color-mix(in srgb, var(--stone) 6%, transparent);
+}
+
+.book-page-content--image .thread-thumb {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--stone) 8%, transparent);
+}
+
+.book-page-content--image .thread-thumb span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--umber);
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.book-page-content--image .tags { justify-content: center; }
+
+.book-hint-static {
+  text-align: center;
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--umber);
+}
+
+.book-page-indicator {
+  text-align: center;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--clay);
+}
+
+.thread-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-top: -0.6rem;
+  margin-bottom: 0.85rem;
+  display: block;
+}
+
+.thread-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  font-family: var(--font-mono);
+}
+
+.stat-num {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--mustard-deep);
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--umber);
+}
+
+/* ---- work / projects ---- */
+.work-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.scroll-hint {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--umber);
+  margin: -1rem 0 1.25rem;
+}
+
+/* homepage carousel — all projects, scrolled instead of paged to a
+   separate list */
+.work-scroll {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 0.5rem 0.25rem 1.25rem;
+  margin: -0.5rem -0.25rem 0;
+  scrollbar-color: var(--stone) transparent;
+  cursor: grab;
+}
+
+.work-scroll.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.work-scroll .work-card {
+  flex: 0 0 auto;
+  width: min(320px, 82vw);
+  scroll-snap-align: start;
+}
+
+.work-scroll::-webkit-scrollbar { height: 8px; }
+.work-scroll::-webkit-scrollbar-track { background: transparent; }
+.work-scroll::-webkit-scrollbar-thumb { background: var(--stone); border-radius: 999px; }
+
+.work-card {
+  position: relative;
+  z-index: 1;
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1.75rem 2rem;
+  text-decoration: none;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.work-card:hover {
+  z-index: 2;
+  border-color: color-mix(in srgb, var(--clay) 55%, transparent);
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 18px 32px -16px rgba(41, 36, 28, 0.3);
+}
+
+.work-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.work-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-top: 0.35rem;
+}
+
+.work-card p { margin: 0.9rem 0 1.1rem; color: var(--umber); max-width: 68ch; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--umber);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+
+/* ---- project image placeholder ---- */
+.project-thumb {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--stone) 8%, transparent);
+}
+
+.project-thumb span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--umber);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  padding: 0.45rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--mustard-deep);
+  text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--mustard) 55%, transparent);
+  border-radius: 999px;
+  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+  transform-style: preserve-3d;
+}
+
+.project-link:hover, .project-link:focus-visible {
+  background: var(--mustard);
+  color: var(--surface);
+}
+
+.projects-cta { margin-top: 2.5rem; text-align: center; }
+
+/* ---- skills ---- */
+.skills-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.skill-group h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+  color: var(--ink);
+}
+
+.skills-grid .tag { font-size: 0.95rem; padding: 0.35rem 0.9rem; }
+
+/* tech-drop icons, sitting beside the skills grid */
+.skills-side {
+  display: flex;
+  justify-content: center;
+}
+
+.agent-graph {
+  width: min(340px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 0.95;
+}
+
+/* small node-graph beside a section heading (e.g. Projects) */
+.mini-graph { flex-shrink: 0; }
+.mini-graph .agent-graph { width: 90px; }
+
+.projects-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+/* carousel arrows — floating over the list itself, centered on it, each
+   fading out cleanly once there's nothing left to scroll that direction */
+.work-scroll-wrap { position: relative; }
+
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgba(41, 36, 28, 0.3);
+  transition: border-color 160ms ease, color 160ms ease, transform 160ms ease, opacity 200ms ease;
+  transform: translateY(-50%);
+}
+
+.scroll-btn--prev { left: -1.5rem; }
+.scroll-btn--next { right: -1.5rem; }
+
+.scroll-btn:hover, .scroll-btn:focus-visible {
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+.scroll-btn:active { transform: translateY(-50%) scale(0.94); }
+
+.scroll-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- tech drop (physics bin) ---- */
+.tech-drop-heading {
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tech-drop {
+  position: relative;
+  width: clamp(300px, 42vw, 460px);
+  height: clamp(260px, 32vw, 340px);
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: transparent;
+  overflow: hidden;
+}
+
+.tech-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 250ms ease;
+}
+
+.tech-ball.visible { opacity: 1; }
+
+.tech-ball svg { width: 36px; height: 36px; }
+
+/* reduced-motion fallback: a simple static wrap, no physics */
+.tech-drop.static {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem;
+}
+
+.tech-drop.static .tech-ball { position: static; }
+
+/* ---- off hours ---- */
+.offhours {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.offhour h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--ink); }
+.offhour p { margin: 0; color: var(--umber); font-size: 0.95rem; }
+
+/* ---- photo marquee (photography off-hour) ---- */
+.marquee {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 0.9rem;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.marquee-photo {
+  position: relative;
+  z-index: 1;
+  width: 13rem;
+  aspect-ratio: 4 / 5;
+  border-radius: 0.6rem;
+  border: 1px dashed var(--line);
+  background: color-mix(in srgb, var(--stone) 8%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+}
+
+.marquee-photo:hover {
+  z-index: 2;
+  transform: scale(1.04);
+  border-color: var(--clay);
+  border-style: solid;
+  filter: saturate(1.15);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--mustard) 45%, transparent),
+    0 16px 30px -14px rgba(41, 36, 28, 0.4);
+}
+
+.marquee-photo span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--umber);
+  padding: 0 0.75rem;
+  text-align: center;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---- contact ---- */
+.contact { text-align: center; }
+.contact .section-title { margin-inline: auto; }
+
+.contact-email {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 3px solid var(--mustard);
+  transition: color 160ms ease;
+}
+
+.contact-email:hover, .contact-email:focus-visible { color: var(--clay); }
+
+.contact-links {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.contact-links a { color: var(--umber); text-decoration: none; }
+.contact-links a:hover, .contact-links a:focus-visible { color: var(--clay); }
+
+/* ---- résumé confirm modal ---- */
+.confirm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.confirm-modal[hidden] { display: none; }
+
+.confirm-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(41, 36, 28, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.confirm-modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(22rem, 100%);
+  padding: 1.85rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  text-align: center;
+  box-shadow: 0 28px 56px -22px rgba(20, 14, 8, 0.45);
+  animation: confirm-pop 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes confirm-pop {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.confirm-modal-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.4rem;
+}
+
+.confirm-modal-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--umber);
+  margin: 0 0 1.75rem;
+}
+
+.confirm-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.confirm-modal-btn {
+  padding: 0.6rem 1.35rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.confirm-modal-btn--ghost {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--umber);
+}
+
+.confirm-modal-btn--ghost:hover, .confirm-modal-btn--ghost:focus-visible {
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+.confirm-modal-btn--fill {
+  background: var(--mustard);
+  border: 1px solid var(--mustard);
+  color: var(--surface);
+}
+
+.confirm-modal-btn--fill:hover, .confirm-modal-btn--fill:focus-visible {
+  background: var(--clay);
+  border-color: var(--clay);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm-modal-card { animation: none; }
+}
+
+/* ---- site footer (the one deliberately dark anchor on the page) ---- */
+.site-footer {
+  background: var(--ink);
+  padding-block: 2rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--paper) 55%, transparent);
+}
+
+.footer-inner a { color: var(--paper); text-decoration: none; font-weight: 600; }
+.footer-inner a:hover, .footer-inner a:focus-visible { color: var(--mustard); }
+
+/* ---- secondary pages (e.g. /projects dashboard) ---- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--umber);
+  text-decoration: none;
+}
+
+.back-link:hover, .back-link:focus-visible { color: var(--clay); }
+
+.page-intro {
+  max-width: 60ch;
+  margin-bottom: 3rem;
+  color: var(--umber);
+}
+
+/* ---- individual project detail page (one shared skeleton per project) ---- */
+.project-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.project-detail-main h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 2.25rem 0 0.85rem;
+}
+
+.project-detail-main h2:first-child { margin-top: 0; }
+
+.project-detail-main p { margin: 0 0 1rem; color: var(--umber); max-width: 68ch; }
+
+.project-detail-main p.pending {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--umber) 75%, transparent);
+}
+
+.project-detail-main .project-thumb { margin: 1.5rem 0; }
+
+.project-detail-side {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.project-detail-side h2 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin: 0;
+}
+
+/* ---- reveal on scroll ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ---- parallax drift on big headings ---- */
+[data-drift] { will-change: transform; }
+
+/* ---- focus / a11y ---- */
+a:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .work-card, .work-card:hover { transform: none; }
+  .marquee-track { animation: none; }
+}
+
+/* ---- responsive ---- */
+@media (max-width: 1080px) {
+  .skills-layout { grid-template-columns: 1fr; }
+  .skills-side { margin-bottom: 2rem; }
+  .container--wide { max-width: 100%; }
+}
+
+@media (max-width: 820px) {
+  .story-grid, .offhours, .work-list, .skills-grid, .skills-layout, .project-detail { grid-template-columns: 1fr; }
+  .project-detail-side { position: static; }
+  .nav-links { gap: 1.1rem; }
+  .story-timeline { flex-direction: column; gap: 2rem; }
+  .timeline-track { flex-direction: column; gap: 1.5rem; }
+  .timeline-track::before { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; }
+  .timeline-node { max-width: none; padding-top: 0; padding-left: 1.6rem; }
+  .timeline-node .timeline-dot { top: 4px; left: 0; }
+  .timeline-focus { max-width: none; padding-left: 1.5rem; }
+  .skills-side { margin-bottom: 1rem; }
+  .agent-graph { width: min(200px, 60vw); }
+  .mini-graph .agent-graph { width: 64px; }
+  .projects-head { flex-wrap: wrap; }
+  section { min-height: 0; }
+}

@@ -1,0 +1,203 @@
+---
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import navIcon from '../assets/nav-icon.png';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="container nav-inner">
+        <a class="nav-name" href={base} aria-label="Adam Bin Rasouli — home">
+          <Image src={navIcon} alt="" width={480} height={320} class="nav-icon" />
+        </a>
+        <div class="nav-links">
+          <a href={`${base}#story`}>Story</a>
+          <a href={`${base}#experience`}>Experience</a>
+          <a href={`${base}#projects`}>Projects</a>
+          <a href={`${base}#skills`}>Skills</a>
+          <a href={`${base}#contact`}>Contact</a>
+          <a class="nav-resume" href={`${base}adam-bin-rasouli-cv.pdf`} download>Résumé ↓</a>
+        </div>
+      </div>
+    </nav>
+
+    <slot />
+
+    <div class="confirm-modal" id="resume-confirm" hidden>
+      <div class="confirm-modal-backdrop" data-close></div>
+      <div class="confirm-modal-card" role="dialog" aria-modal="true" aria-labelledby="resume-confirm-title">
+        <p id="resume-confirm-title" class="confirm-modal-title">Download résumé?</p>
+        <p class="confirm-modal-sub">Adam Bin Rasouli — CV (PDF)</p>
+        <div class="confirm-modal-actions">
+          <button type="button" class="confirm-modal-btn confirm-modal-btn--ghost" data-close>Cancel</button>
+          <button type="button" class="confirm-modal-btn confirm-modal-btn--fill" id="resume-confirm-ok">Download</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href={base}>Adam Bin Rasouli</a>
+        <p>© 2026 · built with Astro + Three.js</p>
+        <a href={`${base}#top`} id="back-to-top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      // Confirm before the résumé actually downloads, via a styled modal
+      // rather than the native browser confirm() dialog.
+      const resumeModal = document.getElementById('resume-confirm');
+      const resumeOk = document.getElementById('resume-confirm-ok');
+      let pendingHref = '';
+
+      function openResumeModal(href: string) {
+        pendingHref = href;
+        resumeModal?.removeAttribute('hidden');
+      }
+      function closeResumeModal() {
+        resumeModal?.setAttribute('hidden', '');
+      }
+
+      document.querySelectorAll<HTMLAnchorElement>('.nav-resume').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          openResumeModal(link.href);
+        });
+      });
+
+      resumeModal?.querySelectorAll<HTMLElement>('[data-close]').forEach((el) => {
+        el.addEventListener('click', closeResumeModal);
+      });
+
+      resumeOk?.addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = pendingHref;
+        a.download = '';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        closeResumeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeResumeModal();
+      });
+
+      // Back to top: force it via JS rather than relying only on hash-anchor
+      // navigation, which some browsers won't re-trigger if the hash in the
+      // URL doesn't actually change (e.g. already on "/" with no hash).
+      const backToTop = document.getElementById('back-to-top');
+      backToTop?.addEventListener('click', (e) => {
+        const topEl = document.getElementById('top');
+        if (topEl) {
+          e.preventDefault();
+          const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          topEl.scrollIntoView({ behavior: noMotion ? 'auto' : 'smooth', block: 'start' });
+          history.replaceState(null, '', backToTop.getAttribute('href') || '#top');
+        }
+        // if there's no #top on this page (shouldn't happen), let the
+        // native href navigation to the homepage proceed as a fallback
+      });
+
+      // Scroll reveals
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reduced) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.12 }
+        );
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+        // Gentle parallax drift on large headings
+        const drifters = Array.from(document.querySelectorAll('[data-drift]'));
+        let ticking = false;
+
+        const drift = () => {
+          const vh = window.innerHeight;
+          for (const el of drifters) {
+            const r = el.getBoundingClientRect();
+            const progress = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5-ish
+            const factor = parseFloat(el.getAttribute('data-drift') || '18');
+            (el as HTMLElement).style.transform = `translateY(${(-progress * factor).toFixed(1)}px)`;
+          }
+          ticking = false;
+        };
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(drift);
+            }
+          },
+          { passive: true }
+        );
+        drift();
+      } else {
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+      }
+
+      // Nav scroll-spy: the section you're currently on recedes (smaller,
+      // lighter) so the other destinations read as the more useful thing to
+      // look at.
+      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a'));
+      const sectionMap = new Map<string, HTMLAnchorElement>();
+      for (const a of navLinks) {
+        const match = (a.getAttribute('href') || '').match(/#([\w-]+)$/);
+        if (match) sectionMap.set(match[1], a);
+      }
+
+      if (sectionMap.size) {
+        const spy = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const link = sectionMap.get(entry.target.id);
+              if (!link) continue;
+              if (entry.isIntersecting) {
+                for (const l of sectionMap.values()) l.classList.remove('active');
+                link.classList.add('active');
+              }
+            }
+          },
+          { rootMargin: '-45% 0px -45% 0px' }
+        );
+        for (const id of sectionMap.keys()) {
+          const el = document.getElementById(id);
+          if (el) spy.observe(el);
+        }
+      }
+    </script>
+  </body>
+</html>

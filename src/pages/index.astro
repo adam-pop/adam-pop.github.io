@@ -1,0 +1,521 @@
+---
+import Base from '../layouts/Base.astro';
+import MathField from '../components/MathField.astro';
+import AgentGraph from '../components/AgentGraph.astro';
+import TechDrop from '../components/TechDrop.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base
+  title="Adam Bin Rasouli: ML on the edge, agents in real time"
+  description="Portfolio of Adam Bin Rasouli, a First-Class Computer Science graduate working on FPGA-accelerated machine learning and real-time multi-agent systems."
+>
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <MathField />
+    <div class="container hero-content">
+      <span class="eyebrow">Edinburgh, Scotland</span>
+      <h1>
+        I make machine learning run <em>where it shouldn't fit.</em>
+      </h1>
+      <p class="hero-sub">
+        Quantized neural networks on FPGAs at 2,663 frames a second. Multi-agent systems
+        that reason under deception. First-Class Computer Science graduate from
+        Heriot-Watt University.
+      </p>
+    </div>
+    <span class="hero-scroll">scroll</span>
+  </header>
+
+  <!-- STORY -->
+  <section class="section--base" id="story">
+    <div class="container">
+      <span class="eyebrow reveal">01 · Story</span>
+      <h2 class="section-title reveal" data-drift="14">Two campuses, one obsession</h2>
+      <div class="story-grid">
+        <div class="story-prose reveal">
+          <p class="story-intro">Hi, I'm Adam Bin Rasouli.</p>
+          <p class="story-lede">
+            Most of what I build starts with the same question: what's the least a
+            model can get away with (in size, in latency, in parameter count) and
+            still hold up?
+          </p>
+          <p>
+            I started my Computer Science degree at <strong>Heriot-Watt University's Malaysia
+            campus</strong> and finished it in <strong>Edinburgh</strong>, transferring across
+            through the Go Global programme halfway through. Somewhere in that
+            move, I got hooked on exactly that question.
+          </p>
+          <p>
+            That split into two threads I still work across. One goes down the stack:
+            quantization, dataflow architectures, and the graph surgery required to get a
+            point-cloud classifier running on an FPGA. The other goes up: multi-agent LLM
+            systems, voice pipelines, and benchmarking what actually makes a language
+            model good at a task, rather than assuming bigger is better.
+          </p>
+          <p>
+            I graduated with First-Class Honours in 2026, off the back of a dissertation
+            on FPGA-accelerated point-cloud classification and a multi-agent benchmarking
+            paper currently under review for IEEE CoG. I'm now looking for ML/AI and
+            software engineering roles in the UK.
+          </p>
+        </div>
+        <div class="story-profile reveal">
+          <div class="story-portrait" aria-hidden="true"><span>[ portrait image ]</span></div>
+        </div>
+      </div>
+
+      <div class="story-timeline reveal">
+        <div class="timeline-track">
+          <div class="timeline-node">
+            <span class="timeline-dot"></span>
+            <span class="timeline-label">Malaysia</span>
+            <span class="timeline-value">BSc Computer Science begins, Y1–2</span>
+          </div>
+          <div class="timeline-node">
+            <span class="timeline-dot"></span>
+            <span class="timeline-label">Edinburgh</span>
+            <span class="timeline-value">Transfer via Go Global, Y3–4</span>
+          </div>
+          <div class="timeline-node">
+            <span class="timeline-dot"></span>
+            <span class="timeline-label">2026</span>
+            <span class="timeline-value">Graduated, First-Class Honours</span>
+          </div>
+          <div class="timeline-node timeline-node--now">
+            <span class="timeline-dot"></span>
+            <span class="timeline-label">Now</span>
+            <span class="timeline-value">Open to ML/AI &amp; software engineering roles, UK</span>
+          </div>
+        </div>
+        <div class="timeline-focus">
+          <span class="timeline-label">Focus</span>
+          <span class="timeline-value">Efficient ML deployment · multi-agent &amp; voice systems</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section--alt" id="experience">
+    <div class="container">
+      <span class="eyebrow reveal">02 · Experience</span>
+      <h2 class="section-title reveal" data-drift="14">On the job</h2>
+
+      <div class="book-frame reveal">
+       <div class="book-flip-outer">
+        <span class="page-stack page-stack--left" aria-hidden="true"></span>
+        <span class="page-stack page-stack--right" aria-hidden="true"></span>
+        <div class="book-flip" id="book-flip">
+          <div class="book-page" data-density="soft">
+            <div class="book-page-content">
+              <span class="thread-meta">Internship · Jun–Aug 2025</span>
+              <h3>Gamuda AI · AI Research Intern</h3>
+              <ul class="book-page-list">
+                <li>Improved UI/UX and fixed bugs in Bot Unify, Gamuda's AI chatbot</li>
+                <li>Benchmarked it against commercial chatbots on real workflows</li>
+                <li>Researched RAG optimization: quantization and reranking</li>
+                <li>Evaluated LangGraph vs. LangChain integration paths</li>
+              </ul>
+            </div>
+            <span class="book-page-num">1</span>
+          </div>
+          <div class="book-page" data-density="soft">
+            <div class="book-page-content book-page-content--image">
+              <div class="thread-thumb" aria-hidden="true"><span>[ Gamuda AI image ]</span></div>
+              <div class="tags">
+                <span class="tag">RAG</span>
+                <span class="tag">LangGraph</span>
+                <span class="tag">BigQuery</span>
+                <span class="tag">Looker</span>
+              </div>
+            </div>
+            <span class="book-page-num">2</span>
+          </div>
+          <div class="book-page" data-density="soft">
+            <div class="book-page-content">
+              <span class="thread-meta">Charity leadership · Sep 2023 – May 2024</span>
+              <h3>Footie for Fugees · Treasurer</h3>
+              <ul class="book-page-list">
+                <li>Led a team of seven as Main Treasurer (EmPOWER Impact Project)</li>
+                <li>Raised RM7,000 for NGO Fugee School</li>
+                <li>Organized a sponsored charity match with YTL Corp. &amp; Curioo Kids</li>
+                <li>Managed budgets, financial reporting, and cash flow</li>
+              </ul>
+            </div>
+            <span class="book-page-num">3</span>
+          </div>
+          <div class="book-page" data-density="soft">
+            <div class="book-page-content book-page-content--image">
+              <div class="thread-thumb" aria-hidden="true"><span>[ Footie for Fugees image ]</span></div>
+              <div class="tags">
+                <span class="tag">Leadership</span>
+                <span class="tag">Budgeting</span>
+                <span class="tag">Financial Reporting</span>
+              </div>
+            </div>
+            <span class="book-page-num">4</span>
+          </div>
+        </div>
+       </div>
+      </div>
+      <p class="book-hint-static reveal">→ click or drag a page corner to turn it</p>
+      <p class="book-page-indicator reveal" id="book-page-indicator">Page 1 of 4</p>
+    </div>
+
+    <script>
+      import { PageFlip } from 'page-flip';
+      import 'page-flip/src/Style/stPageFlip.css';
+
+      const bookEl = document.getElementById('book-flip');
+      const indicator = document.getElementById('book-page-indicator');
+      if (bookEl) {
+        const pageFlip = new PageFlip(bookEl, {
+          width: 360,
+          height: 440,
+          size: 'stretch',
+          minWidth: 280,
+          maxWidth: 520,
+          minHeight: 360,
+          maxHeight: 560,
+          maxShadowOpacity: 0.55,
+          drawShadow: true,
+          showPageCorners: true,
+          showCover: false,
+          mobileScrollSupport: false,
+          usePortrait: true,
+          flippingTime: 700,
+        });
+        const pages = document.querySelectorAll('#book-flip .book-page');
+        pageFlip.loadFromHTML(pages);
+
+        if (indicator) {
+          pageFlip.on('flip', (e: any) => {
+            indicator.textContent = `Page ${e.data + 1} of ${pages.length}`;
+          });
+        }
+      }
+    </script>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section--base" id="projects">
+    <div class="container container--wide">
+      <div class="projects-head">
+        <div>
+          <span class="eyebrow reveal">03 · Projects</span>
+          <h2 class="section-title reveal" data-drift="14">Things I've built and measured</h2>
+          <p class="reveal scroll-hint">→ drag, scroll, or use the arrows (all eight)</p>
+        </div>
+        <div class="mini-graph reveal">
+          <AgentGraph />
+        </div>
+      </div>
+      <div class="work-scroll-wrap">
+        <button class="scroll-btn scroll-btn--prev is-hidden" id="scroll-prev" aria-label="Previous project" type="button">‹</button>
+        <div class="work-scroll" id="projects-scroll">
+        <a class="work-card reveal" href={`${base}projects/pointnet-fpga/`}>
+          <div class="project-thumb" aria-hidden="true"><span>[ PointNet FPGA image ]</span></div>
+          <h3>Quantized PointNet on FPGA</h3>
+          <p class="work-meta">Final-year dissertation · 2,663 FPS on a Xilinx Zynq SoC</p>
+          <p>Quantized PointNet compiled to an FPGA, running 2.6× an RTX 4060 laptop GPU.</p>
+          <div class="tags">
+            <span class="tag">PyTorch</span>
+            <span class="tag">Brevitas</span>
+            <span class="tag">FINN+</span>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href={`${base}projects/whisperwolf/`}>
+          <div class="project-thumb" aria-hidden="true"><span>[ WhisperWolf image ]</span></div>
+          <h3>WhisperWolf</h3>
+          <p class="work-meta">Multi-agent LLM benchmark · paper submitted, IEEE CoG 2026</p>
+          <p>Five local LLMs benchmarked in a voice-enabled game of Werewolf.</p>
+          <div class="tags">
+            <span class="tag">Multi-agent</span>
+            <span class="tag">Local LLMs</span>
+            <span class="tag">faster-whisper</span>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href={`${base}projects/future-home/`}>
+          <div class="project-thumb" aria-hidden="true"><span>[ 2030 Future Home image ]</span></div>
+          <h3>2030 Future Home</h3>
+          <p class="work-meta">Team project · First-Class grade</p>
+          <p>A smart energy management web app with live carbon tracking.</p>
+          <div class="tags">
+            <span class="tag">Node</span>
+            <span class="tag">Express</span>
+            <span class="tag">MariaDB</span>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href={`${base}projects/genre-classification/`}>
+          <div class="project-thumb" aria-hidden="true"><span>[ Genre classification image ]</span></div>
+          <h3>Multi-modal Genre Classification</h3>
+          <p class="work-meta">Coursework · classical ML vs. deep learning</p>
+          <p>Metadata beat an album-art CNN by 13–23% at genre classification.</p>
+          <div class="tags">
+            <span class="tag">CNN</span>
+            <span class="tag">MLP</span>
+            <span class="tag">TF-IDF</span>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href={`${base}projects/phototaxis-robot/`}>
+          <div class="project-thumb" aria-hidden="true"><span>[ Phototaxis robot image ]</span></div>
+          <h3>Phototaxis Robotic Controller</h3>
+          <p class="work-meta">Individual project · Webots simulation</p>
+          <p>A Braitenberg-style e-puck controller with 100% obstacle avoidance.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Webots</span>
+            <span class="tag">Robotics</span>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href={`${base}projects/job-scheduler/`}>
+          <div class="project-thumb" aria-hidden="true"><span>[ Job scheduler image ]</span></div>
+          <h3>Multi-Threaded Job Scheduler</h3>
+          <p class="work-meta">Individual project · First-Class grade</p>
+          <p>A thread-safe Java scheduler passing 100% of 20+ concurrency tests.</p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Concurrency</span>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href={`${base}projects/unity-ml-agents/`}>
+          <div class="project-thumb" aria-hidden="true"><span>[ Unity ML-Agents image ]</span></div>
+          <h3>ML-Agents in Unity</h3>
+          <p class="work-meta">Independent project · reinforcement learning</p>
+          <p>Reinforcement learning agents trained to 100% navigation accuracy.</p>
+          <div class="tags">
+            <span class="tag">Unity</span>
+            <span class="tag">C#</span>
+            <span class="tag">PPO</span>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href={`${base}projects/voice-automation/`}>
+          <div class="project-thumb" aria-hidden="true"><span>[ Voice automation image ]</span></div>
+          <h3>Voice Automation with the OpenAI API</h3>
+          <p class="work-meta">Independent project · speech-to-action pipeline</p>
+          <p>An early voice-to-action pipeline over the OpenAI API.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">OpenAI API</span>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href={`${base}projects/data-visualization/`}>
+          <div class="project-thumb" aria-hidden="true"><span>[ Data Visualization image ]</span></div>
+          <h3>[Data Visualization]</h3>
+          <p class="work-meta">[Project type · status]</p>
+          <p>[Explanation: waiting on details]</p>
+          <div class="tags">
+            <span class="tag">[Tech]</span>
+            <span class="tag">[Tech]</span>
+          </div>
+        </a>
+        </div>
+        <button class="scroll-btn scroll-btn--next" id="scroll-next" aria-label="Next project" type="button">›</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Click-and-drag horizontal scroll for the projects carousel (mouse
+    // only; touch already gets native swipe-to-scroll. A drag that moves
+    // more than a few pixels suppresses the click on release, so dragging
+    // across a card doesn't accidentally navigate to it.
+    const scroller = document.getElementById('projects-scroll');
+    if (scroller) {
+      let down = false;
+      let moved = false;
+      let startX = 0;
+      let startScroll = 0;
+
+      scroller.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        down = true;
+        moved = false;
+        startX = e.clientX;
+        startScroll = scroller.scrollLeft;
+        scroller.classList.add('dragging');
+      });
+
+      scroller.addEventListener('pointermove', (e) => {
+        if (!down) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 5) moved = true;
+        scroller.scrollLeft = startScroll - dx;
+      });
+
+      const stop = () => {
+        down = false;
+        scroller.classList.remove('dragging');
+      };
+      scroller.addEventListener('pointerup', stop);
+      scroller.addEventListener('pointerleave', stop);
+      scroller.addEventListener('pointercancel', stop);
+
+      scroller.addEventListener(
+        'click',
+        (e) => {
+          if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved = false;
+          }
+        },
+        true
+      );
+
+      function cardStep() {
+        const card = scroller.querySelector('.work-card');
+        const gap = parseFloat(getComputedStyle(scroller).columnGap || '20') || 20;
+        return card ? card.getBoundingClientRect().width + gap : 320;
+      }
+
+      const prevBtn = document.getElementById('scroll-prev');
+      const nextBtn = document.getElementById('scroll-next');
+
+      prevBtn?.addEventListener('click', () => {
+        scroller.scrollBy({ left: -cardStep(), behavior: 'smooth' });
+      });
+      nextBtn?.addEventListener('click', () => {
+        scroller.scrollBy({ left: cardStep(), behavior: 'smooth' });
+      });
+
+      // Each arrow fades out cleanly once there's nothing left that way.
+      function updateArrows() {
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        prevBtn?.classList.toggle('is-hidden', scroller.scrollLeft <= 4);
+        nextBtn?.classList.toggle('is-hidden', scroller.scrollLeft >= maxScroll - 4);
+      }
+      scroller.addEventListener('scroll', updateArrows, { passive: true });
+      window.addEventListener('resize', updateArrows, { passive: true });
+      updateArrows();
+    }
+  </script>
+
+  <!-- SKILLS -->
+  <section class="section--alt" id="skills">
+    <div class="container">
+      <span class="eyebrow reveal">04 · Skills</span>
+      <h2 class="section-title reveal" data-drift="14">Working vocabulary</h2>
+      <div class="skills-layout">
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">C#</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>ML &amp; data</h3>
+          <div class="tags">
+            <span class="tag">PyTorch</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">Brevitas</span>
+            <span class="tag">RAG</span>
+            <span class="tag">LangChain</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Hardware &amp; systems</h3>
+          <div class="tags">
+            <span class="tag">Xilinx Vivado</span>
+            <span class="tag">FINN+</span>
+            <span class="tag">ONNX</span>
+            <span class="tag">Quantization</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Robotics &amp; simulation</h3>
+          <div class="tags">
+            <span class="tag">Webots</span>
+            <span class="tag">Unity ML-Agents</span>
+            <span class="tag">PPO / RL</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Web &amp; backend</h3>
+          <div class="tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express</span>
+            <span class="tag">MariaDB</span>
+            <span class="tag">REST APIs</span>
+          </div>
+        </div>
+      </div>
+      <div class="skills-side reveal">
+        <TechDrop />
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFF HOURS -->
+  <section class="section--base" id="offhours">
+    <div class="container">
+      <span class="eyebrow reveal">05 · Off hours</span>
+      <h2 class="section-title reveal" data-drift="14">When the compiler's busy</h2>
+      <div class="offhours">
+        <div class="offhour reveal">
+          <h3>Guitar &amp; piano</h3>
+          <p>
+            Lead guitarist and pianist for Colours of Malaysia, performing for 300 people
+            in Edinburgh, awarded Best Malaysian Cultural Event by UKEC.
+          </p>
+        </div>
+        <div class="offhour reveal">
+          <h3>Photography</h3>
+          <p>Fujifilm X-M5, usually pointed at Edinburgh in bad weather.</p>
+        </div>
+        <div class="offhour reveal">
+          <h3>Sports</h3>
+          <p>Ultimate, plus long walks when the hills allow it.</p>
+        </div>
+        <div class="marquee reveal" role="group" aria-label="Photography samples">
+          <div class="marquee-track">
+            <div class="marquee-photo"><span>[ photo 1 ]</span></div>
+            <div class="marquee-photo"><span>[ photo 2 ]</span></div>
+            <div class="marquee-photo"><span>[ photo 3 ]</span></div>
+            <div class="marquee-photo"><span>[ photo 4 ]</span></div>
+            <div class="marquee-photo"><span>[ photo 5 ]</span></div>
+            <div class="marquee-photo"><span>[ photo 6 ]</span></div>
+            <!-- duplicated for a seamless loop -->
+            <div class="marquee-photo" aria-hidden="true"><span>[ photo 1 ]</span></div>
+            <div class="marquee-photo" aria-hidden="true"><span>[ photo 2 ]</span></div>
+            <div class="marquee-photo" aria-hidden="true"><span>[ photo 3 ]</span></div>
+            <div class="marquee-photo" aria-hidden="true"><span>[ photo 4 ]</span></div>
+            <div class="marquee-photo" aria-hidden="true"><span>[ photo 5 ]</span></div>
+            <div class="marquee-photo" aria-hidden="true"><span>[ photo 6 ]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section--alt contact" id="contact">
+    <div class="container">
+      <span class="eyebrow reveal">06 · Contact</span>
+      <h2 class="section-title reveal" data-drift="14">Let's talk</h2>
+      <p class="reveal">
+        <a class="contact-email" href="mailto:damraa3921@gmail.com">damraa3921@gmail.com</a>
+      </p>
+      <div class="contact-links reveal">
+        <a href="https://github.com/adam-pop" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/adam-rasouli" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+</Base>

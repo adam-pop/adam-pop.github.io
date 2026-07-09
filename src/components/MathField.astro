@@ -1,0 +1,41 @@
+---
+// Minimalist alternative to the point-cloud hero: real notation drawn from
+// the actual work (quantization, boolean logic, RL, Wilson-score CIs) plus
+// music notation for the guitar/piano side — muted and quiet, not another
+// bold color moment. Positions/sizes are hand-placed rather than
+// randomized, so the scatter stays deliberate and doesn't reshuffle on
+// every rebuild.
+const ITEMS = [
+  { text: 'Wq = round(W/s)·s', top: '14%', left: '62%', size: '1.4rem', r: -4, dur: 11 },
+  { text: '2 ≤ b ≤ 4', top: '68%', left: '8%', size: '1.7rem', r: 3, dur: 9, twist: true },
+  { text: '¬(A ∧ B) ∨ C', top: '30%', left: '84%', size: '1.1rem', r: 5, dur: 13 },
+  { text: '∇ₓf(x) ∈ ℝ³', top: '78%', left: '70%', size: '1.6rem', r: -3, dur: 10 },
+  { text: 'P(y|x) = softmax(Wx+b)', top: '8%', left: '12%', size: '1rem', r: 2, dur: 12 },
+  { text: 'A ⊕ B', top: '48%', left: '90%', size: '1.9rem', r: -6, dur: 8, twist: true },
+  { text: '∀x ∈ ℝⁿ', top: '86%', left: '30%', size: '1.3rem', r: 4, dur: 14 },
+  { text: 'O(n log n)', top: '4%', left: '78%', size: '1.15rem', r: -2, dur: 9.5 },
+  { text: 'p̂ ± z√(p̂(1−p̂)/n)', top: '58%', left: '48%', size: '0.95rem', r: 3, dur: 11.5, twist: true },
+  { text: 'Q(s,a) ← Q + α·δ', top: '22%', left: '38%', size: '1.2rem', r: -5, dur: 10.5 },
+  { text: 'argmax P(a|s)', top: '38%', left: '4%', size: '1.05rem', r: 6, dur: 13.5 },
+  { text: 'True ∧ ¬False', top: '92%', left: '58%', size: '1.15rem', r: -3, dur: 8.5 },
+  { text: 'H(X) = −Σ p(x)log p(x)', top: '62%', left: '20%', size: '0.9rem', r: 4, dur: 12.5, twist: true },
+  { text: 'σ(z) = 1/(1+e⁻ᶻ)', top: '10%', left: '46%', size: '1.05rem', r: -3, dur: 10.8 },
+  { text: 'x ⊼ y', top: '72%', left: '92%', size: '1.5rem', r: 5, dur: 9.2 },
+  { text: 'A → B ≡ ¬A ∨ B', top: '2%', left: '30%', size: '0.95rem', r: -2, dur: 13.2 },
+  { text: '♩ = 120', top: '20%', left: '20%', size: '1.3rem', r: -5, dur: 10, twist: true },
+  { text: '♪ ♫ ♬', top: '82%', left: '48%', size: '1.6rem', r: 4, dur: 11.8, twist: true },
+  { text: 'Am7 → Dm9 → G7 → Cmaj7', top: '44%', left: '66%', size: '0.85rem', r: -3, dur: 14.5 },
+  { text: '4/4 ♩ ♩ ♩ ♩', top: '54%', left: '6%', size: '1.1rem', r: 3, dur: 9.8, twist: true },
+];
+---
+
+<div class="math-field" aria-hidden="true">
+  {ITEMS.map((item) => (
+    <span
+      class:list={['math-item', { 'math-item--twist': item.twist }]}
+      style={`top:${item.top}; left:${item.left}; font-size:${item.size}; --r:${item.r}deg; animation-duration:${item.dur}s;`}
+    >
+      {item.text}
+    </span>
+  ))}
+</div>

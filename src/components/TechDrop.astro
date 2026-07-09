@@ -1,0 +1,205 @@
+---
+import {
+  siPython,
+  siPytorch,
+  siTensorflow,
+  siOpenjdk,
+  siTypescript,
+  siNodedotjs,
+  siExpress,
+  siMariadb,
+  siOnnx,
+  siUnity,
+  siLangchain,
+} from 'simple-icons';
+
+// Curated to icons that actually exist as real, recognizable brand marks —
+// dropped a few real skills (C#, SQL, Webots, RAG, FINN+) that have no
+// meaningful logo of their own rather than force a bad substitute.
+const ICONS = [
+  siPython,
+  siPytorch,
+  siTensorflow,
+  siOpenjdk,
+  siTypescript,
+  siNodedotjs,
+  siExpress,
+  siMariadb,
+  siOnnx,
+  siUnity,
+  siLangchain,
+];
+
+// A few brand colors (Unity's is pure white) are invisible against the
+// light circle background — override just those rather than use the
+// official hex.
+const COLOR_OVERRIDES: Record<string, string> = {
+  Unity: '#4A4A46',
+};
+
+function colorFor(icon: (typeof ICONS)[number]) {
+  return COLOR_OVERRIDES[icon.title] ?? `#${icon.hex}`;
+}
+---
+
+<div class="tech-drop" id="techdrop">
+  {ICONS.map((icon, i) => (
+    <div class="tech-ball" data-index={i} title={icon.title}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} fill={colorFor(icon)} /></svg>
+    </div>
+  ))}
+</div>
+
+<script>
+  // Real brand icons as actual SVG/DOM elements (not rasterized into canvas —
+  // vector icons stay crisp this way). Physics is the same hand-rolled
+  // gravity + wall-bounce + pairwise collision as before, just writing to
+  // each element's transform instead of drawing to a canvas.
+  const box = document.getElementById('techdrop');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (box) {
+    const balls = Array.from(box.querySelectorAll<HTMLElement>('.tech-ball'));
+
+    if (reduced) {
+      box.classList.add('static');
+      balls.forEach((el) => el.classList.add('visible'));
+    } else {
+      type State = { el: HTMLElement; x: number; y: number; vx: number; vy: number; r: number; active: boolean };
+      let w = 0;
+      let h = 0;
+      const r = 37;
+
+      function measure() {
+        const rect = box!.getBoundingClientRect();
+        w = rect.width;
+        h = rect.height;
+      }
+      window.addEventListener('resize', measure, { passive: true });
+      measure();
+
+      const states: State[] = balls.map((el) => ({
+        el,
+        x: Math.random() * Math.max(w - r * 2, 1) + r,
+        y: -r - Math.random() * 100,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: 0,
+        r,
+        active: false,
+      }));
+
+      const gravity = 0.32;
+
+      function render(s: State) {
+        s.el.style.transform = `translate(${(s.x - s.r).toFixed(1)}px, ${(s.y - s.r).toFixed(1)}px)`;
+      }
+
+      function resolveCollisions(active: State[]) {
+        // Several relaxation passes per frame — a single pass on a tightly
+        // packed cluster of circles fights itself (fixing one overlap
+        // reintroduces another) and reads as jitter. Multiple softer passes
+        // converge instead of oscillating.
+        for (let pass = 0; pass < 4; pass++) {
+          for (let i = 0; i < active.length; i++) {
+            for (let j = i + 1; j < active.length; j++) {
+              const a = active[i];
+              const b = active[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy) || 0.01;
+              const minDist = a.r + b.r;
+              if (dist < minDist) {
+                const nx = dx / dist;
+                const ny = dy / dist;
+                const overlap = minDist - dist;
+                a.x -= nx * overlap * 0.5;
+                a.y -= ny * overlap * 0.5;
+                b.x += nx * overlap * 0.5;
+                b.y += ny * overlap * 0.5;
+
+                const relVX = b.vx - a.vx;
+                const relVY = b.vy - a.vy;
+                const relDot = relVX * nx + relVY * ny;
+                if (relDot < 0) {
+                  const impulse = relDot * 0.32;
+                  a.vx += impulse * nx;
+                  a.vy += impulse * ny;
+                  b.vx -= impulse * nx;
+                  b.vy -= impulse * ny;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      function step() {
+        const active = states.filter((s) => s.active);
+        for (const s of active) {
+          s.vy += gravity;
+          s.vx *= 0.94;
+          s.vy *= 0.985;
+          s.x += s.vx;
+          s.y += s.vy;
+
+          if (s.y + s.r > h) { s.y = h - s.r; s.vy *= -0.34; }
+          if (s.x - s.r < 0) { s.x = s.r; s.vx *= -0.4; }
+          if (s.x + s.r > w) { s.x = w - s.r; s.vx *= -0.4; }
+        }
+
+        resolveCollisions(active);
+
+        for (const s of active) {
+          if (Math.abs(s.vx) < 0.03) s.vx = 0;
+          if (Math.abs(s.vy) < 0.03 && s.y + s.r >= h - 0.5) s.vy = 0;
+          render(s);
+        }
+      }
+
+      let rafId: number | null = null;
+      let restFrames = 0;
+      let spawnTimer: ReturnType<typeof setInterval> | null = null;
+
+      function loop() {
+        step();
+        const allActive = states.every((s) => s.active);
+        const allResting = states.every((s) => !s.active || (Math.abs(s.vx) < 0.05 && Math.abs(s.vy) < 0.05));
+        restFrames = allActive && allResting ? restFrames + 1 : 0;
+
+        if (restFrames > 40) { rafId = null; return; }
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function start() {
+        if (rafId !== null || spawnTimer !== null) return;
+        let next = 0;
+        spawnTimer = setInterval(() => {
+          if (next >= states.length) {
+            if (spawnTimer) clearInterval(spawnTimer);
+            spawnTimer = null;
+            return;
+          }
+          const s = states[next];
+          s.active = true;
+          s.el.classList.add('visible');
+          render(s);
+          next += 1;
+        }, 220);
+        loop();
+      }
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              start();
+              io.disconnect();
+            }
+          }
+        },
+        { threshold: 0.3 }
+      );
+      io.observe(box);
+    }
+  }
+</script>

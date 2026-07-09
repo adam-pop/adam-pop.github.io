@@ -13,8 +13,6 @@ npm run build      # outputs to dist/
 
 ## Still pending
 
-- **`astro.config.mjs`** — `site` is still a placeholder (`YOUR-USERNAME`).
-  Set it (and `base`, if needed) before deploying — see below.
 - **Portrait** — `.story-portrait` in the Story section is still a placeholder
   box, no image wired in yet.
 - **Project photos** — every `.project-thumb` / `.thread-thumb` across the
@@ -24,21 +22,8 @@ npm run build      # outputs to dist/
 - **Data Visualization project** — `src/data/projects.ts` has a bracketed
   placeholder entry (`data-visualization`) waiting on real content.
 
-## Deploy to GitHub Pages
-
-Two options depending on your repo name:
-
-**Option A — repo named `<username>.github.io`** (site at the root URL)
-- In `astro.config.mjs`: set `site: 'https://<username>.github.io'`, leave `base` commented out.
-
-**Option B — any other repo name, e.g. `portfolio`** (site at `/portfolio/`)
-- Set `site: 'https://<username>.github.io'` **and** `base: '/portfolio'`.
-
-Then:
-
-1. Push this folder to GitHub (`main` branch).
-2. Repo → Settings → Pages → Source: **GitHub Actions**.
-3. The included workflow (`.github/workflows/deploy.yml`) builds and deploys on every push to `main`.
+Live at **https://adam-pop.github.io** — deployed automatically on every push
+to `main` via `.github/workflows/deploy.yml`.
 
 ## Structure
 

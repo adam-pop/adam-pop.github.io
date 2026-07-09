@@ -12,6 +12,6 @@ import { defineConfig } from 'astro/config';
 //    - set `base` to '/portfolio'
 
 export default defineConfig({
-  site: 'https://YOUR-USERNAME.github.io',
-  // base: '/portfolio',
+  site: 'https://adam-pop.github.io',
+  // base not needed — this repo is named adam-pop.github.io, root URL deploy
 });

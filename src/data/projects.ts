@@ -95,11 +95,12 @@ export const projects: Project[] = [
   },
   {
     slug: 'data-visualization',
-    title: '[Data Visualization]',
-    meta: '[Project type · status]',
-    briefDescription: '[Explanation: waiting on details]',
-    description: '[Explanation: waiting on details, what it visualizes, the dataset, the tools used, and any notable result]',
-    tags: ['[Tech]', '[Tech]'],
-    imageLabel: 'Data Visualization image',
+    title: 'EAP Insights',
+    meta: 'Group project (lead) · F20DV Data Visualisation & Analytics',
+    briefDescription: 'An interactive choropleth exploring two decades of growth across 36 East Asia & Pacific countries.',
+    description:
+      'Led a four-person team building a data-story site tracking economic, demographic, and social change across 36 East Asia & Pacific countries from 2005 to 2023. Built the Python data-cleaning pipeline that reconciled 12 World Bank indicators into one dataset the whole team could build charts from, then designed the interactive choropleth: an indicator dropdown, a play/pause year slider, zoom and pan, and a dynamic panel ranking the top and bottom three countries. Traced a bug that greyed out every country back to a TopoJSON-to-World-Bank code mismatch (ISO numeric vs. alpha-3) and fixed it with a lookup table, then replaced a shrinking clip-path with D3’s translateExtent so panning stayed correct at any zoom level. Also shaped the site’s overall story structure and layout.',
+    tags: ['D3.js', 'Python', 'Tableau', 'TopoJSON'],
+    imageLabel: 'EAP Insights image',
   },
 ];

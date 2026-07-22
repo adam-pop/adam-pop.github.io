@@ -211,11 +211,11 @@ a { color: inherit; }
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ink);
-  max-width: 14ch;
+  max-width: 18ch;
 }
 
 .hero h1 em {
-  font-style: normal;
+  font-style: italic;
   color: var(--clay);
 }
 
@@ -286,12 +286,12 @@ h2.section-title {
 /* ---- story ---- */
 .story-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: start;
 }
 
-.story-prose p { margin: 0 0 1.25rem; max-width: 58ch; color: var(--umber); }
+.story-prose p { margin: 0 0 1.25rem; max-width: 75ch; color: var(--umber); }
 .story-prose strong { color: var(--ink); font-weight: 600; }
 
 /* the one huge moment in the whole page that's just a name, then it's back
@@ -316,30 +316,84 @@ h2.section-title {
   margin-bottom: 1.75rem !important;
 }
 
-/* portrait, now its own column — the facts moved out to a timeline below */
+/* portrait, now its own column — sticky so it doesn't get stranded up top
+   next to the much taller prose column */
 .story-profile {
   display: flex;
   flex-direction: column;
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+  /* nudges the portrait down to line up with the cap-height of "Hi, I'm
+     Adam..." next to it, rather than the top of its line box */
+  padding-top: 0.9rem;
 }
 
 .story-portrait {
-  aspect-ratio: 3 / 5;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.story-portrait::after {
+  content: '';
+  position: absolute;
+  bottom: 27%;
+  left: 56%;
+  transform: translateX(-50%);
+  width: 28%;
+  height: 7%;
+  background: radial-gradient(ellipse at center, rgba(41, 36, 28, 0.32), transparent 70%);
+  filter: blur(2px);
+  z-index: 0;
+}
+
+.portrait-sprite {
+  position: relative;
+  z-index: 1;
+  width: 460px;
+  max-width: none;
+  height: auto;
+  flex-shrink: 0;
+  transform: translateX(6%);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* orbiting hobby bubbles: small looping pixel-art clips of the same
+   character (guitar, piano), always playing, no hover gating */
+.portrait-bubble {
+  position: absolute;
+  z-index: 2;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px dashed var(--line);
-  border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--stone) 8%, transparent);
 }
 
-.story-portrait span {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--umber);
-  text-align: center;
-  padding: 0 1rem;
+.portrait-bubble img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.portrait-bubble--guitar {
+  top: 2%;
+  left: -10%;
+}
+
+.portrait-bubble--piano {
+  bottom: 10%;
+  right: -10%;
 }
 
 /* ---- story timeline (education/route/now as a chronological arc) ---- */
@@ -384,19 +438,28 @@ h2.section-title {
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: var(--mustard);
+  background: var(--stone);
   box-shadow: 0 0 0 3px var(--paper);
 }
-
-.timeline-node--now .timeline-dot { background: var(--clay); }
 
 .timeline-label {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--clay);
+  color: var(--stone);
 }
+
+/* the timeline reads as a journey: quiet stone for the early Malaysia years,
+   warming through mustard as milestones land, landing on clay for "now" */
+.timeline-node--edinburgh .timeline-dot { background: var(--mustard-deep); }
+.timeline-node--edinburgh .timeline-label { color: var(--mustard-deep); }
+
+.timeline-node--grad .timeline-dot { background: var(--mustard); }
+.timeline-node--grad .timeline-label { color: var(--mustard); }
+
+.timeline-node--now .timeline-dot { background: var(--clay); }
+.timeline-node--now .timeline-label { color: var(--clay); }
 
 .timeline-value {
   font-size: 0.88rem;
@@ -559,6 +622,20 @@ h2.section-title {
   color: var(--umber);
   text-align: center;
   padding: 0 1rem;
+}
+
+.book-page-content--image .thread-thumb--photo {
+  border-style: solid;
+  border-color: var(--line);
+  overflow: hidden;
+  padding: 0;
+}
+
+.book-page-content--image .thread-thumb--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .book-page-content--image .tags { justify-content: center; }
@@ -900,11 +977,11 @@ h2.section-title {
   overflow: hidden;
   border-radius: 0.75rem;
   margin-top: 0.5rem;
+  padding: 0.9rem 0;
 }
 
 .marquee-track {
   display: flex;
-  gap: 0.9rem;
   width: max-content;
   animation: marquee-scroll 32s linear infinite;
 }
@@ -916,6 +993,7 @@ h2.section-title {
   z-index: 1;
   width: 13rem;
   aspect-ratio: 4 / 5;
+  margin-right: 0.9rem;
   border-radius: 0.6rem;
   border: 1px dashed var(--line);
   background: color-mix(in srgb, var(--stone) 8%, transparent);
@@ -947,9 +1025,50 @@ h2.section-title {
   text-align: center;
 }
 
+.marquee-photo--real {
+  border-style: solid;
+  padding: 0;
+  overflow: hidden;
+}
+
+.marquee-photo--real img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+/* ---- piano clip, embedded as a marquee tile (guitar & piano off-hour) ---- */
+.marquee-video-tile {
+  position: relative;
+  background: var(--ink);
+}
+
+.marquee-video-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.marquee-video-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.4rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.03em;
+  color: var(--surface);
+  background: linear-gradient(to top, rgba(41, 36, 28, 0.75), transparent);
+  pointer-events: none;
 }
 
 /* ---- contact ---- */
@@ -1197,6 +1316,7 @@ a:focus-visible {
 @media (max-width: 820px) {
   .story-grid, .offhours, .work-list, .skills-grid, .skills-layout, .project-detail { grid-template-columns: 1fr; }
   .project-detail-side { position: static; }
+  .story-profile { position: static; }
   .nav-links { gap: 1.1rem; }
   .story-timeline { flex-direction: column; gap: 2rem; }
   .timeline-track { flex-direction: column; gap: 1.5rem; }

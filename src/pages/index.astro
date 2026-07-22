@@ -3,8 +3,25 @@ import Base from '../layouts/Base.astro';
 import MathField from '../components/MathField.astro';
 import AgentGraph from '../components/AgentGraph.astro';
 import TechDrop from '../components/TechDrop.astro';
+import { Image } from 'astro:assets';
+import gamudaImage from '../assets/gamuda-image.png';
+import fffImage from '../assets/fff-meetup.png';
+import photoRoyalSociety from '../assets/photo-royal-society.jpg';
+import photoStatue from '../assets/photo-statue.jpg';
+import photoArchway from '../assets/photo-archway.jpg';
+import photoFrames from '../assets/photo-frames.jpg';
+
+const photos = [
+  { src: photoRoyalSociety, alt: 'The Royal Society of Edinburgh at golden hour' },
+  { src: photoStatue, alt: 'Statue silhouette against a dusk sky' },
+  { src: photoArchway, alt: 'Archway and tower, golden hour' },
+  { src: photoFrames, alt: 'Framed architectural prints' },
+];
 
 const base = import.meta.env.BASE_URL;
+
+const portraitTypingFrames = ['000', '004', '008'].map((n) => `${base}portrait/typing/frame_${n}.png`);
+const portraitWaveFrames = Array.from({ length: 9 }, (_, i) => `${base}portrait/wave/frame_00${i}.png`);
 ---
 
 <Base
@@ -17,12 +34,11 @@ const base = import.meta.env.BASE_URL;
     <div class="container hero-content">
       <span class="eyebrow">Edinburgh, Scotland</span>
       <h1>
-        I make machine learning run <em>where it shouldn't fit.</em>
+        What's the least a model can get away with, and <em>still hold up?</em>
       </h1>
       <p class="hero-sub">
-        Quantized neural networks on FPGAs at 2,663 frames a second. Multi-agent systems
-        that reason under deception. First-Class Computer Science graduate from
-        Heriot-Watt University.
+        Adam Bin Rasouli, Computer Science Graduate, working from FPGA-level
+        quantization up to multi-agent LLM systems.
       </p>
     </div>
     <span class="hero-scroll">scroll</span>
@@ -38,31 +54,53 @@ const base = import.meta.env.BASE_URL;
           <p class="story-intro">Hi, I'm Adam Bin Rasouli.</p>
           <p class="story-lede">
             Most of what I build starts with the same question: what's the least a
-            model can get away with (in size, in latency, in parameter count) and
-            still hold up?
+            model can get away with (in size, in latency, in parameters) and still
+            hold up?
           </p>
           <p>
-            I started my Computer Science degree at <strong>Heriot-Watt University's Malaysia
-            campus</strong> and finished it in <strong>Edinburgh</strong>, transferring across
-            through the Go Global programme halfway through. Somewhere in that
-            move, I got hooked on exactly that question.
+            That question goes back further than my degree: third place in an abacus
+            competition as a kid, then robotics with Scratch at sixteen, both the same
+            instinct really, read the system, find the pattern, do less for the same
+            result. Discrete maths and logic gave that instinct a name during my Computer
+            Science degree, first at <strong>Heriot-Watt University's Malaysia campus</strong>
+            and then in <strong>Edinburgh</strong> after transferring through the Go Global
+            programme. DSA and maths were my favourite subjects for the same reason, in the
+            tradition of Euler and Gauss: treat the problem as a function, not a black box.
+            AI and ML are where that habit pays off, since they fold pattern, maths, and
+            computation into one thing you can actually optimize.
           </p>
           <p>
-            That split into two threads I still work across. One goes down the stack:
-            quantization, dataflow architectures, and the graph surgery required to get a
-            point-cloud classifier running on an FPGA. The other goes up: multi-agent LLM
-            systems, voice pipelines, and benchmarking what actually makes a language
-            model good at a task, rather than assuming bigger is better.
+            That split into two threads I still work across: down the stack into
+            quantization, dataflow architectures, and the FPGA graph surgery behind a
+            point-cloud classifier running at 2,663 FPS (2.6&times; an RTX 4060 Laptop GPU),
+            and up the stack into multi-agent LLM systems, voice pipelines, and benchmarking
+            what actually makes a model good at a task rather than assuming bigger is
+            better. An AI internship at Gamuda showed me what both look like in production,
+            optimising the RAG architecture behind an enterprise chatbot that real people
+            used and complained about.
           </p>
           <p>
-            I graduated with First-Class Honours in 2026, off the back of a dissertation
-            on FPGA-accelerated point-cloud classification and a multi-agent benchmarking
-            paper currently under review for IEEE CoG. I'm now looking for ML/AI and
-            software engineering roles in the UK.
+            I graduated with First-Class Honours in 2026 (dissertation graded 88%, plus a
+            multi-agent benchmarking paper submitted to IEEE CoG 2026), and I've also
+            submitted a poster on that FPGA work to FPL 2026's FINN track in Belgium this
+            September. I'm now looking for ML/AI and software engineering roles in the UK,
+            no sponsorship needed thanks to my Graduate visa. Outside of that: sport,
+            workouts, and study, in roughly equal measure.
           </p>
         </div>
         <div class="story-profile reveal">
-          <div class="story-portrait" aria-hidden="true"><span>[ portrait image ]</span></div>
+          <div class="story-portrait">
+            <img
+              id="portrait-sprite"
+              class="portrait-sprite"
+              src={portraitTypingFrames[0]}
+              data-typing-frames={JSON.stringify(portraitTypingFrames)}
+              data-wave-frames={JSON.stringify(portraitWaveFrames)}
+              alt="Pixel art of Adam sitting at his laptop, working"
+              width="120"
+              height="120"
+            />
+          </div>
         </div>
       </div>
 
@@ -70,23 +108,28 @@ const base = import.meta.env.BASE_URL;
         <div class="timeline-track">
           <div class="timeline-node">
             <span class="timeline-dot"></span>
-            <span class="timeline-label">Malaysia</span>
-            <span class="timeline-value">BSc Computer Science begins, Y1–2</span>
+            <span class="timeline-label">2022 &middot; Malaysia</span>
+            <span class="timeline-value">Foundations in Science (CS), Heriot-Watt</span>
           </div>
           <div class="timeline-node">
             <span class="timeline-dot"></span>
-            <span class="timeline-label">Edinburgh</span>
-            <span class="timeline-value">Transfer via Go Global, Y3–4</span>
+            <span class="timeline-label">2023 &middot; Malaysia</span>
+            <span class="timeline-value">BSc Computing Science</span>
           </div>
-          <div class="timeline-node">
+          <div class="timeline-node timeline-node--edinburgh">
             <span class="timeline-dot"></span>
-            <span class="timeline-label">2026</span>
+            <span class="timeline-label">2024 &middot; Edinburgh</span>
+            <span class="timeline-value">BSc Computer Science, via Go Global transfer</span>
+          </div>
+          <div class="timeline-node timeline-node--grad">
+            <span class="timeline-dot"></span>
+            <span class="timeline-label">Early 2026</span>
             <span class="timeline-value">Graduated, First-Class Honours</span>
           </div>
           <div class="timeline-node timeline-node--now">
             <span class="timeline-dot"></span>
             <span class="timeline-label">Now</span>
-            <span class="timeline-value">Open to ML/AI &amp; software engineering roles, UK</span>
+            <span class="timeline-value">Applying for roles, building agentic projects</span>
           </div>
         </div>
         <div class="timeline-focus">
@@ -96,6 +139,52 @@ const base = import.meta.env.BASE_URL;
       </div>
     </div>
   </section>
+
+  <script>
+    // Pixel-art portrait: loops the typing frames, then plays the wave
+    // once, then drops back into typing. Static on the wave's last frame
+    // if the visitor prefers reduced motion.
+    const portraitImg = document.getElementById('portrait-sprite') as HTMLImageElement | null;
+
+    if (portraitImg) {
+      const typingFrames: string[] = JSON.parse(portraitImg.dataset.typingFrames || '[]');
+      const waveFrames: string[] = JSON.parse(portraitImg.dataset.waveFrames || '[]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      if (reducedMotion) {
+        if (waveFrames.length) portraitImg.src = waveFrames[waveFrames.length - 1];
+      } else if (typingFrames.length && waveFrames.length) {
+        const TYPING_FRAME_MS = 350;
+        const WAVE_FRAME_MS = 140;
+        const TYPING_DURATION_MS = 4000;
+        const WAVE_HOLD_MS = 600;
+
+        // ping-pong (0,1,2,1,0,1,2,1,...) instead of a hard cut back to
+        // frame 0, so the loop doesn't jump between non-adjacent poses
+        const typingLoopFrames =
+          typingFrames.length > 2
+            ? [...typingFrames, ...typingFrames.slice(1, -1).reverse()]
+            : typingFrames;
+
+        (async () => {
+          while (true) {
+            const cycles = Math.ceil(TYPING_DURATION_MS / TYPING_FRAME_MS);
+            for (let i = 0; i < cycles; i++) {
+              portraitImg.src = typingLoopFrames[i % typingLoopFrames.length];
+              await wait(TYPING_FRAME_MS);
+            }
+            for (const frame of waveFrames) {
+              portraitImg.src = frame;
+              await wait(WAVE_FRAME_MS);
+            }
+            await wait(WAVE_HOLD_MS);
+          }
+        })();
+      }
+    }
+  </script>
 
   <!-- EXPERIENCE -->
   <section class="section--alt" id="experience">
@@ -123,7 +212,9 @@ const base = import.meta.env.BASE_URL;
           </div>
           <div class="book-page" data-density="soft">
             <div class="book-page-content book-page-content--image">
-              <div class="thread-thumb" aria-hidden="true"><span>[ Gamuda AI image ]</span></div>
+              <div class="thread-thumb thread-thumb--photo">
+                <Image src={gamudaImage} alt="Adam at Gamuda Technologies' office" width={480} height={360} quality={100} />
+              </div>
               <div class="tags">
                 <span class="tag">RAG</span>
                 <span class="tag">LangGraph</span>
@@ -148,7 +239,9 @@ const base = import.meta.env.BASE_URL;
           </div>
           <div class="book-page" data-density="soft">
             <div class="book-page-content book-page-content--image">
-              <div class="thread-thumb" aria-hidden="true"><span>[ Footie for Fugees image ]</span></div>
+              <div class="thread-thumb thread-thumb--photo">
+                <Image src={fffImage} alt="Meet & Greet futsal event with Fugee School" width={480} height={480} quality={100} />
+              </div>
               <div class="tags">
                 <span class="tag">Leadership</span>
                 <span class="tag">Budgeting</span>
@@ -477,32 +570,85 @@ const base = import.meta.env.BASE_URL;
         </div>
         <div class="offhour reveal">
           <h3>Photography</h3>
-          <p>Fujifilm X-M5, usually pointed at Edinburgh in bad weather.</p>
+          <p>Fujifilm X-M5, drawn to the geometry of old stonework: arches, statues, anything symmetrical.</p>
         </div>
         <div class="offhour reveal">
           <h3>Sports</h3>
-          <p>Ultimate, plus long walks when the hills allow it.</p>
+          <p>Volleyball, basketball, frisbee, table tennis, whichever one has people free to play.</p>
         </div>
-        <div class="marquee reveal" role="group" aria-label="Photography samples">
+        <div class="marquee reveal" role="group" aria-label="Photography and piano samples">
           <div class="marquee-track">
-            <div class="marquee-photo"><span>[ photo 1 ]</span></div>
-            <div class="marquee-photo"><span>[ photo 2 ]</span></div>
-            <div class="marquee-photo"><span>[ photo 3 ]</span></div>
-            <div class="marquee-photo"><span>[ photo 4 ]</span></div>
-            <div class="marquee-photo"><span>[ photo 5 ]</span></div>
-            <div class="marquee-photo"><span>[ photo 6 ]</span></div>
-            <!-- duplicated for a seamless loop -->
-            <div class="marquee-photo" aria-hidden="true"><span>[ photo 1 ]</span></div>
-            <div class="marquee-photo" aria-hidden="true"><span>[ photo 2 ]</span></div>
-            <div class="marquee-photo" aria-hidden="true"><span>[ photo 3 ]</span></div>
-            <div class="marquee-photo" aria-hidden="true"><span>[ photo 4 ]</span></div>
-            <div class="marquee-photo" aria-hidden="true"><span>[ photo 5 ]</span></div>
-            <div class="marquee-photo" aria-hidden="true"><span>[ photo 6 ]</span></div>
+            {photos.map((photo) => (
+              <div class="marquee-photo marquee-photo--real">
+                <Image src={photo.src} alt={photo.alt} width={640} height={800} quality={100} />
+              </div>
+            ))}
+            <div class="marquee-photo marquee-photo--real marquee-video-tile" id="piano-marquee-tile">
+              <video
+                id="piano-marquee-video"
+                muted
+                loop
+                autoplay
+                playsinline
+                preload="metadata"
+                poster={`${base}piano-poster.jpg`}
+                aria-label="Video of Adam playing piano, hover to play with sound"
+              >
+                <source src={`${base}piano-practice.mp4`} type="video/mp4" />
+              </video>
+              <span class="marquee-video-label">Piano, hover for sound</span>
+            </div>
+            {/* duplicated for a seamless loop */}
+            {photos.map((photo) => (
+              <div class="marquee-photo marquee-photo--real" aria-hidden="true">
+                <Image src={photo.src} alt="" width={640} height={800} quality={100} />
+              </div>
+            ))}
+            <div class="marquee-photo marquee-photo--real" aria-hidden="true">
+              <img src={`${base}piano-poster.jpg`} alt="" width={320} height={400} />
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <script>
+    // Piano clip embedded in the marquee: a silent 5s preview loop while
+    // scrolling past, full clip with sound on hover.
+    const pianoVideo = document.getElementById('piano-marquee-video') as HTMLVideoElement | null;
+    const pianoTile = document.getElementById('piano-marquee-tile');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (pianoVideo && pianoTile) {
+      const PREVIEW_SECONDS = 5;
+      let hovering = false;
+
+      pianoVideo.addEventListener('timeupdate', () => {
+        if (!hovering && pianoVideo.currentTime >= PREVIEW_SECONDS) {
+          pianoVideo.currentTime = 0;
+        }
+      });
+
+      pianoTile.addEventListener('mouseenter', () => {
+        hovering = true;
+        pianoVideo.muted = false;
+        pianoVideo.currentTime = 0;
+        pianoVideo.play().catch(() => {});
+      });
+
+      pianoTile.addEventListener('mouseleave', () => {
+        hovering = false;
+        pianoVideo.muted = true;
+        pianoVideo.currentTime = 0;
+        pianoVideo.play().catch(() => {});
+      });
+
+      if (!reducedMotion) {
+        pianoVideo.play().catch(() => {});
+      }
+    }
+  </script>
 
   <!-- CONTACT -->
   <section class="section--alt contact" id="contact">

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import { projects } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -29,12 +30,13 @@ const base = import.meta.env.BASE_URL;
           <p>{project.description}</p>
 
           <h2>Key Features</h2>
-          <p class="pending">[Pending: the standout technical or design decisions worth calling out]</p>
-
-          <div class="project-thumb" aria-hidden="true"><span>[ {project.imageLabel} ]</span></div>
-
-          <h2>Challenges &amp; Solutions</h2>
-          <p class="pending">[Pending: the trickiest part of building this, and how it got solved]</p>
+          {project.keyFeatures ? (
+            <ul class="project-feature-list">
+              {project.keyFeatures.map((feature) => <li>{feature}</li>)}
+            </ul>
+          ) : (
+            <p class="pending">[Pending: the standout technical or design decisions worth calling out]</p>
+          )}
         </div>
 
         <aside class="project-detail-side">
@@ -43,13 +45,289 @@ const base = import.meta.env.BASE_URL;
             {project.tags.map((tag) => <span class="tag">{tag}</span>)}
           </div>
 
-          {project.link ? (
+          {project.link && (
             <a class="project-link" href={project.link}>[{project.linkLabel} ↗]</a>
-          ) : (
-            <a class="project-link" href="#">[Live demo / GitHub ↗]</a>
+          )}
+          {project.githubLink && (
+            <a class="project-link" href={project.githubLink}>[GitHub Repo ↗]</a>
+          )}
+
+          {project.paperNote && (
+            <>
+              <h2>Paper</h2>
+              <p class="paper-note">{project.paperNote}</p>
+            </>
           )}
         </aside>
       </div>
+
+      <div class="project-detail-full">
+        {project.gallery && project.gallery.length > 0 && (
+          project.gallery.some((item) => item.label) ? (
+            <>
+              <h2>Gallery</h2>
+              <p class="gallery-hint">Click any image to zoom in</p>
+              <div class="build-log">
+                {project.gallery.map((item) => (
+                  <div class="build-log-stage">
+                    {item.label && <span class="build-log-label">{item.label}</span>}
+                    <div class="build-log-frame">
+                      <Image src={item.src} alt={item.alt} width={1200} height={675} quality={100} class="zoomable" />
+                    </div>
+                    {item.caption && <p class="build-log-caption">{item.caption}</p>}
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <h2>Gallery</h2>
+              <p class="gallery-hint">Click any image to zoom in</p>
+              <div class="project-gallery">
+                {project.gallery.map((item) => (
+                  <figure class={`project-gallery-item ${item.size === 'full' ? 'project-gallery-item--full' : ''}`}>
+                    <Image src={item.src} alt={item.alt} width={item.size === 'full' ? 1200 : 800} height={item.size === 'full' ? 675 : 500} quality={100} class="zoomable" />
+                    {item.caption && <figcaption>{item.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </>
+          )
+        )}
+
+        {project.slug === 'whisperwolf' && (
+          <>
+            <h2>Results</h2>
+            <p>
+              Per-model performance across 100 games, all five models playing together
+              with the neutral "expert" personality.
+            </p>
+            <div class="results-table-wrap">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th class="highlight">LLaMA 3.2 3B</th>
+                    <th>Dolphin-Phi 2.7B</th>
+                    <th>Qwen 2.5 3B</th>
+                    <th>Mistral 7B</th>
+                    <th>Dolphin-M. 7B</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Win rate</td>
+                    <td class="highlight">57.0%</td>
+                    <td>49.0%</td>
+                    <td>45.0%</td>
+                    <td>41.0%</td>
+                    <td>40.0%</td>
+                  </tr>
+                  <tr>
+                    <td>Werewolf win rate</td>
+                    <td class="highlight">76.0%</td>
+                    <td>60.9%</td>
+                    <td>53.8%</td>
+                    <td>41.2%</td>
+                    <td>40.9%</td>
+                  </tr>
+                  <tr>
+                    <td>Village win rate</td>
+                    <td class="highlight">51.4%</td>
+                    <td>47.6%</td>
+                    <td>44.4%</td>
+                    <td>38.3%</td>
+                    <td>40.0%</td>
+                  </tr>
+                  <tr>
+                    <td>Survival</td>
+                    <td class="highlight">54.0%</td>
+                    <td>58.0%</td>
+                    <td>47.0%</td>
+                    <td>47.0%</td>
+                    <td>47.0%</td>
+                  </tr>
+                  <tr>
+                    <td>Role reveals</td>
+                    <td class="highlight">5%</td>
+                    <td>16%</td>
+                    <td>11%</td>
+                    <td>12%</td>
+                    <td>6%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Uniform personality assignment on LLaMA 3.2 3B also shifted outcomes on
+              its own, even with the underlying model held fixed.
+            </p>
+            <div class="results-chart">
+              <div class="results-legend">
+                <span class="legend-item"><span class="legend-swatch legend-swatch--village"></span>Village win rate</span>
+                <span class="legend-item"><span class="legend-swatch legend-swatch--werewolf"></span>Werewolf win rate</span>
+              </div>
+              <div class="results-bars">
+                {[
+                  { label: 'Suspicious', village: 46, werewolf: 54 },
+                  { label: 'Expert', village: 42, werewolf: 58 },
+                  { label: 'Newbie', village: 50, werewolf: 50 },
+                  { label: 'Innocent', village: 38, werewolf: 62 },
+                  { label: 'Calm', village: 42, werewolf: 58 },
+                ].map((row) => (
+                  <div class="results-group">
+                    <div class="results-bar-pair">
+                      <div class="results-bar results-bar--village" style={`--value: ${row.village}`}>
+                        <span class="results-bar-value">{row.village}%</span>
+                      </div>
+                      <div class="results-bar results-bar--werewolf" style={`--value: ${row.werewolf}`}>
+                        <span class="results-bar-value">{row.werewolf}%</span>
+                      </div>
+                    </div>
+                    <span class="results-group-label">{row.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+
+        {project.slug === 'job-scheduler' && (
+          <>
+            <h2>Results</h2>
+            <p>
+              Jobs arrive needing a specific combination of server types, e.g. two
+              ComputeServers and one StorageServer, while servers of each type log in
+              independently and wait to be matched, in no fixed order, across dozens of
+              threads running at once. The six requirements below (UR1–UR6) are the
+              lecturer's edge cases for that matching logic. Concurrency bugs are often
+              nondeterministic, so the autograder didn't just test each scenario once:
+              it reran every one of the 11 scenarios 4 times before awarding marks, and
+              the counts below are those runs, not just first tries.
+            </p>
+            <div class="results-table-wrap">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>What it verifies</th>
+                    <th class="highlight">Runs passed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>UR1</td>
+                    <td>Job processed only when exact servers are available</td>
+                    <td class="highlight">12/12</td>
+                  </tr>
+                  <tr>
+                    <td>UR2</td>
+                    <td>Mixed server types supported</td>
+                    <td class="highlight">12/12</td>
+                  </tr>
+                  <tr>
+                    <td>UR3</td>
+                    <td>Job stays queued until enough servers log in</td>
+                    <td class="highlight">8/8</td>
+                  </tr>
+                  <tr>
+                    <td>UR4</td>
+                    <td>Jobs and server logins arrive in any order</td>
+                    <td class="highlight">4/4</td>
+                  </tr>
+                  <tr>
+                    <td>UR5</td>
+                    <td>Correct job name returned to each server</td>
+                    <td class="highlight">4/4</td>
+                  </tr>
+                  <tr>
+                    <td>UR6</td>
+                    <td>ComputeServers assigned highest ID first</td>
+                    <td class="highlight">4/4</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Total</strong></td>
+                    <td></td>
+                    <td class="highlight"><strong>44/44 runs · 22/22 marks</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        {project.youtubeId && (
+          <>
+            <h2>YouTube Video</h2>
+            <div class="build-log-video">
+              <iframe
+                src={`https://www.youtube.com/embed/${project.youtubeId}`}
+                title={`${project.title} demo video`}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              />
+              {project.youtubeCaption && <p class="build-log-caption" style="text-align: left; margin: 0;">{project.youtubeCaption}</p>}
+            </div>
+          </>
+        )}
+
+        {project.video && (
+          <>
+            <h2>Video Demo</h2>
+            <div class="project-video-wrap">
+              <video controls preload="metadata" poster={`${base}${project.video.poster}`}>
+                <source src={`${base}${project.video.src}`} type="video/mp4" />
+              </video>
+            </div>
+          </>
+        )}
+
+        <h2>Challenges &amp; Solutions</h2>
+        {project.challenges ? (
+          <p>{project.challenges}</p>
+        ) : (
+          <p class="pending">[Pending: the trickiest part of building this, and how it got solved]</p>
+        )}
+      </div>
     </div>
   </section>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close zoomed image" type="button">✕</button>
+    <img class="lightbox-img" id="lightbox-img" alt="" />
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const closeBtn = document.getElementById('lightbox-close');
+
+    if (lightbox && lightboxImg) {
+      const open = (src: string, alt: string) => {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const close = () => {
+        lightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+      };
+
+      document.querySelectorAll<HTMLImageElement>('.zoomable').forEach((img) => {
+        img.addEventListener('click', () => open(img.currentSrc || img.src, img.alt));
+      });
+
+      closeBtn?.addEventListener('click', close);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) close();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+    }
+  </script>
 </Base>

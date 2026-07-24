@@ -10,6 +10,13 @@ import photoRoyalSociety from '../assets/photo-royal-society.jpg';
 import photoStatue from '../assets/photo-statue.jpg';
 import photoArchway from '../assets/photo-archway.jpg';
 import photoFrames from '../assets/photo-frames.jpg';
+import whisperwolfTitle from '../assets/whisperwolf-title.png';
+import pointnetHeader from '../assets/pointnet-header.jpg';
+import genreDatasets from '../assets/genre-datasets.png';
+import dvHeader from '../assets/dv-header.png';
+import futurehomeHeader from '../assets/futurehome-header.png';
+import phototaxisSim from '../assets/phototaxis-sim.png';
+import jobSchedulerCode from '../assets/job-scheduler-code.png';
 
 const photos = [
   { src: photoRoyalSociety, alt: 'The Royal Society of Edinburgh at golden hour' },
@@ -309,7 +316,9 @@ const portraitWaveFrames = Array.from({ length: 9 }, (_, i) => `${base}portrait/
         <button class="scroll-btn scroll-btn--prev is-hidden" id="scroll-prev" aria-label="Previous project" type="button">‹</button>
         <div class="work-scroll" id="projects-scroll">
         <a class="work-card reveal" href={`${base}projects/pointnet-fpga/`}>
-          <div class="project-thumb" aria-hidden="true"><span>[ PointNet FPGA image ]</span></div>
+          <div class="project-thumb project-thumb--photo">
+            <Image src={pointnetHeader} alt="The Xilinx ZU3EG FPGA board running the deployed accelerator" width={480} height={270} />
+          </div>
           <h3>Quantized PointNet on FPGA</h3>
           <p class="work-meta">Final-year dissertation · 2,663 FPS on a Xilinx Zynq SoC</p>
           <p>Quantized PointNet compiled to an FPGA, running 2.6× an RTX 4060 laptop GPU.</p>
@@ -321,7 +330,9 @@ const portraitWaveFrames = Array.from({ length: 9 }, (_, i) => `${base}portrait/
         </a>
 
         <a class="work-card reveal" href={`${base}projects/whisperwolf/`}>
-          <div class="project-thumb" aria-hidden="true"><span>[ WhisperWolf image ]</span></div>
+          <div class="project-thumb project-thumb--photo">
+            <Image src={whisperwolfTitle} alt="WhisperWolf title screen" width={480} height={270} />
+          </div>
           <h3>WhisperWolf</h3>
           <p class="work-meta">Multi-agent LLM benchmark · paper submitted, IEEE CoG 2026</p>
           <p>Five local LLMs benchmarked in a voice-enabled game of Werewolf.</p>
@@ -332,8 +343,24 @@ const portraitWaveFrames = Array.from({ length: 9 }, (_, i) => `${base}portrait/
           </div>
         </a>
 
+        <a class="work-card reveal" href={`${base}projects/data-visualization/`}>
+          <div class="project-thumb project-thumb--photo">
+            <Image src={dvHeader} alt="EAP Insights homepage" width={480} height={270} />
+          </div>
+          <h3>EAP Insights</h3>
+          <p class="work-meta">Group project (lead) · F20DV Data Visualisation & Analytics</p>
+          <p>An interactive choropleth exploring two decades of growth across 36 East Asia &amp; Pacific countries.</p>
+          <div class="tags">
+            <span class="tag">D3.js</span>
+            <span class="tag">Python</span>
+            <span class="tag">Tableau</span>
+          </div>
+        </a>
+
         <a class="work-card reveal" href={`${base}projects/future-home/`}>
-          <div class="project-thumb" aria-hidden="true"><span>[ 2030 Future Home image ]</span></div>
+          <div class="project-thumb project-thumb--photo">
+            <Image src={futurehomeHeader} alt="Big Plum Tech app preview" width={480} height={270} />
+          </div>
           <h3>2030 Future Home</h3>
           <p class="work-meta">Team project · First-Class grade</p>
           <p>A smart energy management web app with live carbon tracking.</p>
@@ -345,7 +372,9 @@ const portraitWaveFrames = Array.from({ length: 9 }, (_, i) => `${base}portrait/
         </a>
 
         <a class="work-card reveal" href={`${base}projects/genre-classification/`}>
-          <div class="project-thumb" aria-hidden="true"><span>[ Genre classification image ]</span></div>
+          <div class="project-thumb project-thumb--photo">
+            <Image src={genreDatasets} alt="Data pipeline: Last.fm to Cover Art Archive and AcousticBrainz" width={480} height={270} />
+          </div>
           <h3>Multi-modal Genre Classification</h3>
           <p class="work-meta">Coursework · classical ML vs. deep learning</p>
           <p>Metadata beat an album-art CNN by 13–23% at genre classification.</p>
@@ -357,7 +386,9 @@ const portraitWaveFrames = Array.from({ length: 9 }, (_, i) => `${base}portrait/
         </a>
 
         <a class="work-card reveal" href={`${base}projects/phototaxis-robot/`}>
-          <div class="project-thumb" aria-hidden="true"><span>[ Phototaxis robot image ]</span></div>
+          <div class="project-thumb project-thumb--photo">
+            <Image src={phototaxisSim} alt="e-puck robot in the Webots simulation environment" width={480} height={270} />
+          </div>
           <h3>Phototaxis Robotic Controller</h3>
           <p class="work-meta">Individual project · Webots simulation</p>
           <p>A Braitenberg-style e-puck controller with 100% obstacle avoidance.</p>
@@ -369,10 +400,12 @@ const portraitWaveFrames = Array.from({ length: 9 }, (_, i) => `${base}portrait/
         </a>
 
         <a class="work-card reveal" href={`${base}projects/job-scheduler/`}>
-          <div class="project-thumb" aria-hidden="true"><span>[ Job scheduler image ]</span></div>
+          <div class="project-thumb project-thumb--photo">
+            <Image src={jobSchedulerCode} alt="Excerpt from JobManager.java showing the ReentrantLock/Condition-based serverLogin method" width={480} height={270} />
+          </div>
           <h3>Multi-Threaded Job Scheduler</h3>
-          <p class="work-meta">Individual project · First-Class grade</p>
-          <p>A thread-safe Java scheduler passing 100% of 20+ concurrency tests.</p>
+          <p class="work-meta">Individual project · 22/22 on lecturer-graded concurrency tests</p>
+          <p>A thread-safe Java scheduler that scored a perfect 22/22 on lecturer-graded concurrency tests.</p>
           <div class="tags">
             <span class="tag">Java</span>
             <span class="tag">Concurrency</span>
@@ -399,17 +432,6 @@ const portraitWaveFrames = Array.from({ length: 9 }, (_, i) => `${base}portrait/
           <div class="tags">
             <span class="tag">Python</span>
             <span class="tag">OpenAI API</span>
-          </div>
-        </a>
-
-        <a class="work-card reveal" href={`${base}projects/data-visualization/`}>
-          <div class="project-thumb" aria-hidden="true"><span>[ Data Visualization image ]</span></div>
-          <h3>[Data Visualization]</h3>
-          <p class="work-meta">[Project type · status]</p>
-          <p>[Explanation: waiting on details]</p>
-          <div class="tags">
-            <span class="tag">[Tech]</span>
-            <span class="tag">[Tech]</span>
           </div>
         </a>
         </div>
